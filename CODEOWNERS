@@ -1,0 +1,5 @@
+# CODEOWNERS — nusfsae/docs
+#
+# Route per-book review by adding directory rules here, e.g.:
+#   /docs/lts/repos-contracts/    @jyjh
+*                               @jyjh

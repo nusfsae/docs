@@ -1,0 +1,45 @@
+# nusfsae/docs — organization-wide documentation site.
+# BookStack-style: shelves nest freely; the directory tree IS the hierarchy.
+# Every folder = a landing page (has_children); every page's `parent:`
+# must match its directory (CI tree-lint guards this once the repo exists).
+
+title: NUS FSAE Documentation
+description: One-stop documentation for NUS FSAE projects.
+url: "https://nusfsae.github.io"
+baseurl: "/docs"
+
+# Content lives under docs/ (keeps the repo root tidy); making it the
+# Jekyll source means static files (diagram SVGs) keep their tree paths,
+# so a page's directory and its assets share one URL.
+source: docs
+
+theme: just-the-docs
+
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: default
+
+# BookStack-like behavior: collapsible multi-level sidebar + search
+heading_anchors: true
+search_enabled: true
+search:
+  focusing: true
+  preview: true
+back_to_top: true
+back_to_top_text: "Back to top"
+last_modified_timestamp: true
+
+aux_links:
+  "nusfsae/docs on GitHub":
+    - "https://github.com/nusfsae/docs"
+
+gh_edit_link: true
+gh_edit_link_text: "Edit this page on GitHub"
+gh_edit_repository: "https://github.com/nusfsae/docs"
+gh_edit_branch: main
+gh_edit_source: docs
+
+footer_content: 'Part of the <a href="https://github.com/nusfsae">NUS FSAE</a> organization.'

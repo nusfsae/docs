@@ -1,0 +1,6 @@
+_site/
+_site_check/
+vendor/
+.jekyll-cache/
+.jekyll-metadata
+Gemfile.lock

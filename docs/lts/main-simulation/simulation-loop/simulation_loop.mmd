@@ -1,0 +1,40 @@
+sequenceDiagram
+    participant App as lts.app.run_simulation
+    participant Sim as lts.simulation.Simulator
+    participant VM as lts.vehicle.VehicleManager
+    participant DM as lts.driver.DriverModel
+    participant State as lts.simulation.VehicleState
+    participant Aero as lts.components.Aero.AeroManager
+    participant Susp as lts.components.Suspension.SuspensionManager
+    participant PT as lts.components.Powertrain.PowertrainComponent
+    participant Tire as lts.components.Tire.TireModel
+
+    App->>Sim: simulate(initialState, track)
+
+    loop while state.s < track length
+        Sim->>State: set current curvature and surface mu
+        Sim->>DM: computeInputs(currentState)
+        DM-->>Sim: throttle, brake
+
+        Sim->>Aero: computeForces(currentState)
+        Aero-->>Sim: downforce, drag, front/rear aero load
+
+        Sim->>Susp: computeCornerLoads(state, aero loads, mass, dt)
+        Susp-->>Sim: FL, FR, RL, RR normal loads
+
+        Sim->>PT: updateStateFromDrivenWheels(RL omega, RR omega)
+        Sim->>PT: computeDriveForce(speed, throttle)
+        PT-->>Sim: drive force, motor RPM, torque, limiter state
+
+        Sim->>Tire: updateWheelDynamics(each corner)
+        Sim->>PT: limitDrivenWheelAngularVelocity(RL/RR omega)
+        Sim->>PT: updateStateFromDrivenWheels(limited RL/RR omega)
+        Sim->>Tire: updateAllFromState(state, vehicle, corner loads, mu)
+        Tire-->>Sim: slip ratios, Fx, Fy
+
+        Sim->>Sim: compute ax, ay, speed/corner limits
+        Sim->>State: updateFromDynamics(ax, ay, ds, dt, heading, mu)
+        Sim->>Sim: append stateLog telemetry
+    end
+
+    Sim-->>App: stateLog, lapTime
