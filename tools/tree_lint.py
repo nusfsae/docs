@@ -1,11 +1,15 @@
 """Tree lint: the sidebar can never diverge from the file tree.
 
 Rules enforced over the Jekyll source tree (default: docs/):
-  1. Every page whose front matter declares `parent:` must sit in a
-     folder whose index.md landing page carries exactly that title.
-  2. Every folder that contains content pages must have an index.md
+  1. Content pages (non-index.md): `parent:` must equal the title of
+     their own folder's index.md landing page.
+  2. Landing pages (index.md): `parent:` must equal the title of the
+     PARENT folder's landing page — that is how the tree nests.
+     (A top-level shelf landing has no `parent:`.)
+  3. Every folder containing content pages must have an index.md
      landing page.
-Pages without a `parent:` (the site home) are exempt from rule 1.
+Pages without a `parent:` (the site home, root shelves) are exempt
+from rules 1-2.
 
 Usage: python3 tree_lint.py [source-dir]
 """
@@ -26,16 +30,27 @@ info = {p: fm(p.read_text(encoding="utf-8")) for p in mds}
 
 errors = []
 for p, meta in info.items():
-    rel = p.relative_to(src)
     parent = meta.get("parent")
     if not parent:
-        continue  # exempt: site home / root pages
-    landing = p.parent / "index.md"
-    landing_title = info.get(landing, {}).get("title")
-    if landing_title is None:
-        errors.append(f"{rel}: parent '{parent}' but {landing.relative_to(src)} is missing")
-    elif landing_title != parent:
-        errors.append(f"{rel}: parent '{parent}' != folder landing title '{landing_title}'")
+        continue  # exempt: home page, root shelf landings
+    rel = p.relative_to(src)
+    if p.name == "index.md":
+        # landing: parent refers to the enclosing folder's landing
+        enclosing = p.parent.parent / "index.md"
+        title = info.get(enclosing, {}).get("title")
+        where = str(enclosing.relative_to(src))
+        if title is None:
+            errors.append(f"{rel}: parent '{parent}' but enclosing landing {where} is missing")
+        elif title != parent:
+            errors.append(f"{rel}: parent '{parent}' != enclosing landing title '{title}'")
+    else:
+        landing = p.parent / "index.md"
+        title = info.get(landing, {}).get("title")
+        where = str(landing.relative_to(src))
+        if title is None:
+            errors.append(f"{rel}: parent '{parent}' but {where} is missing")
+        elif title != parent:
+            errors.append(f"{rel}: parent '{parent}' != folder landing title '{title}'")
 
 folders = {p.parent for p in mds}
 for d in sorted(folders):
