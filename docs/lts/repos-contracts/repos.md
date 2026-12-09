@@ -178,9 +178,7 @@ bump both layers, innermost first:
   changes. The bump Pull Request is what tests the combination, and the
   release cascade is what promotes it.
 
-The engineering record of *why* the repositories were split, the contracts
-between them, and the decision log live on the
-[Repository Split Plan]({{ "/lts/workflow-governance/decision-log/" | relative_url }}) page. The concrete per-component
+The concrete per-component
 contract — cfg schemas, telemetry field names, and the process for
 changing any of them — lives on the
 [Component Contracts]({{ "/lts/repos-contracts/contracts/" | relative_url }}) page.

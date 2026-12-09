@@ -8,8 +8,7 @@ permalink: /lts/repos-contracts/contracts/
 ## The contract, in one page
 
 Every component repository (aero, suspension, powertrain, chassis) has a
-written contract with this main repository. It has three parts — the
-same three parts as the [Repository Split Plan]({{ "/lts/workflow-governance/decision-log/" | relative_url }}):
+written contract with this main repository. It has three parts:
 
 1. **Interface** — the abstract base class and the methods/properties
    the Simulator calls.
