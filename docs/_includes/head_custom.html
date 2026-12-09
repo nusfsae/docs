@@ -1,0 +1,67 @@
+<!-- Draft: click-to-expand lightbox for content images (diagrams).
+     No dependencies: click any image to view it full-viewport, click
+     anywhere or press Escape to close. Injected site-wide via the
+     just-the-docs head_custom.html hook. -->
+
+<style>
+  .main-content img { cursor: zoom-in; }
+  #img-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    cursor: zoom-out;
+    align-items: center;
+    justify-content: center;
+  }
+  #img-lightbox.active { display: flex; }
+  #img-lightbox img {
+    max-width: 96vw;
+    max-height: 96vh;
+    width: auto;
+    height: auto;
+    /* diagrams render on transparent backgrounds; keep them readable on the dark overlay */
+    background: #fff;
+    border-radius: 4px;
+  }
+</style>
+<script defer>
+(function () {
+  function init() {
+    if (document.getElementById('img-lightbox')) return;
+    var box = document.createElement('div');
+    box.id = 'img-lightbox';
+    var img = document.createElement('img');
+    box.appendChild(img);
+    document.body.appendChild(box);
+
+    function open(src, alt) {
+      img.src = src;
+      img.alt = alt || '';
+      box.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function close() {
+      box.classList.remove('active');
+      img.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.main-content img').forEach(function (el) {
+      el.addEventListener('click', function () {
+        open(el.currentSrc || el.src, el.alt);
+      });
+    });
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>

@@ -24,4 +24,5 @@ fields; `VehicleManager.fromConfig` calls all four validators.
 | [Kit]({{ "/lts/main-simulation/components/kit/" | relative_url }}) | [`nusfsae/lts-kit`](https://github.com/nusfsae/lts-kit) | `src/+lts/+util` (and `kit/` inside each component) |
 
 Contract changes: paired component + main PRs, integration-lead
-approved.
+approved. Class-level signatures: [API Reference — Vehicle
+components]({{ "/lts/api/components/" | relative_url }}).
