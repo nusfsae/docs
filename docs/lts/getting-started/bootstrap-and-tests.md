@@ -37,5 +37,4 @@ Components mount at their monorepo paths (`src/+lts/+components/+Aero`,
 | Python tests | `python -m pytest tests -q` | — |
 | Component repos | `cd` into the repo, run `run_tests` | — |
 
-Tire `.tir` files are untracked (licensing); those tests skip. A changed
-**golden lap time** is not a failure — it's the subject of the PR.
+Tire `.tir` files are untracked (licensing); those tests are thus skipped.

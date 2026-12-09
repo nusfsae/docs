@@ -20,4 +20,3 @@ How car data becomes a defensible design decision.
 | [Example workflow]({{ "/lts/workflow-governance/example-workflow/" | relative_url }}) | Car data → design decision, in 11 steps |
 | [Department workflow]({{ "/lts/workflow-governance/department-workflow/" | relative_url }}) | Subsystem-data assembly diagram |
 | [Governed Prediction]({{ "/lts/workflow-governance/governed-prediction/" | relative_url }}) | Parameter roles, calibration stages, certification gate |
-| [Repository Split Plan & Decision Log]({{ "/lts/workflow-governance/decision-log/" | relative_url }}) | Why the repos were split; ADRs; process freeze |

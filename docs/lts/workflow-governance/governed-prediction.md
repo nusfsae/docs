@@ -32,8 +32,7 @@ result = lts.app.predict_design_change( ...
     'AllowProvisional', true)
 ```
 
-`AllowProvisional=true` explicitly opts into an uncertified engineering study;
-it does not promote the calibration. A close replay fit is not by itself
+`AllowProvisional=true` explicitly opts into an uncertified engineering study. A close replay fit is not by itself
 evidence that a modified vehicle is predicted correctly: production studies
 accept only a governed parameter manifest and a non-legacy calibration
 artifact, and a changed vehicle remains `uncertified` until a known real-car

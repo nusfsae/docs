@@ -7,15 +7,7 @@ has_toc: false
 permalink: /lts/
 ---
 
-# LTS — Lap Time Simulator
-
-Object-oriented MATLAB simulation for transient FSAE lap times.
-[`nusfsae/lts`](https://github.com/nusfsae/lts) integrates the family;
-each component (aero, suspension, powertrain, chassis) and the shared
-kit live in their own repos, mounted as submodules.
-
-The primary output is a **transportable prediction**: the lap-time
-change caused by a physical modification — not just a close replay fit.
+# LTS
 
 ## Books
 
@@ -27,12 +19,6 @@ change caused by a physical modification — not just a close replay fit.
 | [Repositories & Contracts]({{ "/lts/repos-contracts/" | relative_url }}) | Family & sync, contracts, contributing |
 | [Correlation & Data]({{ "/lts/correlation/" | relative_url }}) | MoTeC replay |
 
-Design principles: swappable components behind classes, state objects
-that persist across timesteps, data-backed models (EMRAX `.mat`, Pacejka
-`.tir`), and focused `stateLog` telemetry.
-
-Branch model, contract process, and CI rules: see
-[Repositories & Contracts]({{ "/lts/repos-contracts/" | relative_url }}).
 
 ---
 

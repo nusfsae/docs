@@ -112,28 +112,6 @@ src/+lts/+components/TestTrack.m             Built-in test tracks
 src/+lts/+telemetry/GraphPlotter.m           Simulation dashboards
 ```
 
-## Documentation
-
-| Page | Covers |
-|---|---|
-| [Repositories & Sync]({{ "/lts/repos-contracts/repos/" | relative_url }}) | The repository family, who works where, how main stays in sync with the components |
-| [Department Workflow]({{ "/lts/workflow-governance/department-workflow/" | relative_url }}) | Subsystem-data assembly diagram |
-| [Tracks]({{ "/lts/getting-started/tracks/" | relative_url }}) | Track `.mat` files, direction handling, variable widths |
-| [Class Diagram]({{ "/lts/main-simulation/class-diagram/" | relative_url }}) | UML, design patterns, composition |
-| [Simulation Loop]({{ "/lts/main-simulation/simulation-loop/" | relative_url }}) | Per-timestep sequence |
-| [Physics Flow]({{ "/lts/main-simulation/physics-flow/" | relative_url }}) | Force equations, sign conventions, source map |
-| [Data Ingestion]({{ "/lts/main-simulation/data-ingestion/" | relative_url }}) | EMRAX/tire data, MoTeC export, correlation data flow |
-| [Correlation Replay]({{ "/lts/correlation/replay/" | relative_url }}) | Channel maps, brake/powertrain modes, tuning overlays |
-| [Governed Prediction]({{ "/lts/workflow-governance/governed-prediction/" | relative_url }}) | Parameter roles, calibration, certification gate |
-| [Repository Split Plan]({{ "/lts/workflow-governance/decision-log/" | relative_url }}) | Why the repositories were split; contracts; decision log |
-| [Component Contracts]({{ "/lts/repos-contracts/contracts/" | relative_url }}) | Per-component cfg schemas, telemetry field pins, contract-change process |
-
-Contributing (no git experience needed):
-[`CONTRIBUTING.md`]({{ "/lts/repos-contracts/contributing/" | relative_url }}).
-Guides on the repo: [`setup.md`]({{ "/lts/getting-started/setup/" | relative_url }})
-(initial car model) and [`workflow.md`]({{ "/lts/workflow-governance/example-workflow/" | relative_url }})
-(car data → design decision).
-
 ## Requirements
 
 - MATLAB R2019b or later

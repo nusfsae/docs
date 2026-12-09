@@ -13,9 +13,10 @@ books hold chapters and pages. Shelves can nest.
 
 ## Shelves
 
-| Shelf | What's inside |
+| Shelf | Content |
 |---|---|
-| [**LTS** — Lap Time Simulator]({{ "/lts/" | relative_url }}) | Transient lap time simulation: getting started, the Main Simulation sub-shelf, MoTeC tooling |
+| [**LTS** — Lap Time Simulator]({{ "/lts/" | relative_url }}) | LTS Department |
+
 
 <!-- Future shelves: Firmware, Telemetry, ... -->
 
@@ -23,6 +24,5 @@ books hold chapters and pages. Shelves can nest.
 
 1. Add a shelf folder under `docs/` with an `index.md` landing page —
    the LTS shelf is the pattern to copy.
-2. Rule: a page's `parent:` must match its folder, so the sidebar can
-   never diverge from the file tree (CI-linted).
+2. Rule: a page's `parent:` must match its folder (CI-linted).
 3. Open a PR — CI builds the site and checks every link.

@@ -24,8 +24,6 @@ shared library. Each department works **only** in its own repository.
 
 ## How the main repository stays in sync (plain language)
 
-Three facts explain the whole system:
-
 1. **Each department repository is developed independently.** You fork it,
    make your change, and open a Pull Request into its `staging` branch.
    Its own tests run there. See
@@ -153,7 +151,7 @@ Once a department's change is merged into their `staging`:
 3. Push and open a Pull Request into `staging` (yes, maintainers also use
    PRs — that is what keeps every change tested and reviewed).
 4. CI must be green. If the **golden lap time** changed, that is expected
-   to be the *subject of the PR discussion*, not an obstacle — say why in
+   to be the *subject of the PR discussion*, not an obstacle — say what you changed and why it led to the change in simulated laptime in
    the PR description.
 
 Releases (making a proven `staging` the new `main` everywhere) are *not*
@@ -176,11 +174,6 @@ bump both layers, innermost first:
 
 ### What is not automatic (yet)
 
-- Renovate's configuration is in place (`renovate.json` in this
-  repository, `git-submodules` enabled, no automerge — the bump PR is
-  the test gate), but the Renovate GitHub App still needs to be
-  installed and granted access to `jyjh/lts`. Until then, maintainers
-  run the checklist above by hand.
 - GitHub does **not** re-run the main tests when a component repository
   changes. The bump Pull Request is what tests the combination, and the
   release cascade is what promotes it.
