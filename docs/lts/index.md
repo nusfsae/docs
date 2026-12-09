@@ -18,6 +18,7 @@ permalink: /lts/
 | [Workflow & Governance]({{ "/lts/workflow-governance/" | relative_url }}) | Calibrate-once method, governed prediction, decision log |
 | [Repositories & Contracts]({{ "/lts/repos-contracts/" | relative_url }}) | Family & sync, contracts, contributing |
 | [Correlation & Data]({{ "/lts/correlation/" | relative_url }}) | MoTeC replay |
+| [API Reference]({{ "/lts/api/" | relative_url }}) | Class- and function-level reference (draft) |
 
 
 ---
